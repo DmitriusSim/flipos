@@ -651,9 +651,39 @@
             background: #222222;
             display: flex;
         }
-    </style>
+    
+/* ===== Leopard-style setup + boot + intro ===== */
+body.booting #desktop,body.booting #taskbar,body.booting #start{visibility:hidden}
+#ob{position:fixed;inset:0;z-index:2147483000;background:#000;color:#222;font-family:"Lucida Grande","Lucida Sans Unicode",Inter,sans-serif;transition:opacity .6s}
+#ob.fade{opacity:0}#ob>div{position:absolute;inset:0}
+#obs{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 125%,#bfe0ff 0%,#5b7be6 32%,#2a1b78 62%,#07051a 100%)}
+#obs:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 42%,transparent 55%),linear-gradient(70deg,transparent 45%,rgba(160,200,255,.15) 55%,transparent 68%)}
+#ob.black #obs,#ob.black #obb,#ob.black #obv{display:none}
+.pn{position:relative;width:640px;max-width:92vw;border-radius:12px;background:linear-gradient(#f4f4f4,#d9d9d9);box-shadow:0 20px 70px #000a,inset 0 1px #fff;overflow:hidden}
+.pn .hd{padding:18px 26px 6px;font-size:22px;font-weight:700;text-align:center}
+.pn .bd{padding:10px 36px 18px;min-height:250px;font-size:13px}
+.pn .ft{display:flex;justify-content:space-between;padding:12px 18px;background:linear-gradient(#cfcfcf,#bdbdbd);border-top:1px solid #9a9a9a}
+.pn h1{font-size:54px;font-weight:300;text-align:center;margin:36px 0 10px}.pn .sub{text-align:center;font-size:15px}
+.pn .hero{font-size:80px;text-align:center}
+.pn .ls{height:190px;overflow:auto;background:#fff;border:1px solid #999;border-radius:4px}
+.pn .ls div{padding:5px 10px;cursor:default}.pn .ls .on{background:#3875d7;color:#fff}
+.pn label{display:block;margin:9px 0 3px;font-weight:700}.pn input{width:100%;padding:6px;border:1px solid #888;border-radius:4px;font:inherit;background:#fff;color:#000}
+.pn .err{color:#c00;margin-top:8px;min-height:16px}
+.ab{min-width:92px;padding:6px 20px;border-radius:99px;border:1px solid #2c5fa8;color:#fff;font:700 13px "Lucida Grande",sans-serif;cursor:pointer;background:linear-gradient(#8fc0f5 0%,#4f94e6 48%,#2f78d6 52%,#5aa5f0 100%);box-shadow:inset 0 1px rgba(255,255,255,.6),0 1px 2px #0005;text-shadow:0 -1px #0004}
+.ab.gr{color:#222;border-color:#888;text-shadow:none;background:linear-gradient(#fdfdfd,#d4d4d4 50%,#c4c4c4 52%,#e6e6e6)}
+.pb{height:14px;border-radius:7px;background:#fff;border:1px solid #888;margin:30px 0;overflow:hidden}.pb i{display:block;height:100%;width:0;background:repeating-linear-gradient(135deg,#6fb0f5 0 10px,#3f86e0 10px 20px);transition:width 3s linear}
+#obb{display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:radial-gradient(#e8e8e8,#bcbcbc)}
+#obb img{height:170px;filter:drop-shadow(0 4px 8px #0004)}
+.spin{width:30px;height:30px;border-radius:50%;border:4px solid #8a8a8a;border-top-color:transparent;animation:obs 1s linear infinite}@keyframes obs{to{transform:rotate(360deg)}}
+.bar{width:220px;height:7px;border-radius:4px;background:#fff;border:1px solid #888;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(#7ab4f5,#3f86e0);transition:width 7s linear}
+#obv{display:none;background:#000}#obv video{width:100%;height:100%;object-fit:contain}
+#obskip{position:absolute;right:20px;bottom:20px;opacity:.55}#obskip:hover{opacity:1}
+</style>
 </head>
 <body>
+<script>(function(){try{if(localStorage.getItem('flipSetup')&&location.hash!='#setup'){document.addEventListener('DOMContentLoaded',function(){var o=document.getElementById('ob');o&&o.remove()});return}}catch(e){}document.body.classList.add('booting')})()</script>
+<div id="ob"><div id="obs"></div><div id="obb"><img src="bedniy.png" alt="FlipOS"><div class="spin"></div><div class="bar"><i></i></div></div><div id="obv"><video id="obvid" src="intro.mp4" playsinline></video><button id="obskip" class="ab gr">Skip &#9656;</button></div></div>
+
 
 <div id="recovery-mode">
     <h1><i class="fas fa-bone"></i> FlipRE: Режим Восстановления</h1>
@@ -911,6 +941,13 @@ console.log(fetchTreats());
                     <input type="file" id="wallpaper-upload" accept="image/*" onchange="uploadWallpaper(event)">
                 </div>
             </div>
+            <div class="settings-section">
+                <h4>Сброс</h4>
+                <div class="settings-option">
+                    <label>Сбросить систему и запустить настройку заново:</label>
+                    <button onclick="resetSetup()" style="padding:8px 16px;border-radius:10px;border:0;background:#ff453a;color:#fff;cursor:pointer;font:inherit">Сбросить и перезагрузить</button>
+                </div>
+            </div>
             <div class="about-card">
                 <h4>About FlipOS</h4>
                 <p>FlipOS 27.0 Developer Beta is a next-generation desktop simulation built for playful experimentation, creative app discovery, and modern liquid glass cosmetics.</p>
@@ -982,7 +1019,7 @@ console.log(fetchTreats());
                 <div style="padding:12px 14px; border-radius:20px; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); color:rgba(255,255,255,0.9);">
                     <strong>Flip Chat connected.</strong> Use this window to open the built-in Flip Chat experience and chat with people in the ecosystem.
                 </div>
-                <iframe src="chat.html" class="browser-iframe" style="height: calc(100% - 88px);"></iframe>
+                <iframe src="https://dmitriussim.github.io/FlipChatEnglish/" class="browser-iframe" style="height: calc(100% - 88px);"></iframe>
             </div>
         </div>
     </div>
@@ -1357,6 +1394,55 @@ function launchGame(gameId) {
     preview.style.minHeight = '360px';
 }
 
+</script>
+
+<script>
+(function(){
+const ob=document.getElementById('ob');if(!ob||!document.body.classList.contains('booting'))return;
+const $=id=>document.getElementById(id),obs=$('obs');
+const st={country:'United States',kb:'U.S.',name:'',user:'',pw:'',pw2:''};
+const countries=['United States','Canada','United Kingdom','Australia','Germany','France','Spain','Italy','Netherlands','Poland','Ukraine','Estonia','Finland','Sweden','Japan','Brazil','India'];
+const kbs=['U.S.','U.S. International','British','Canadian','German','French','Spanish','Russian','Ukrainian'];
+let step=0;
+const list=(a,k)=>`<div class="ls">${a.map(x=>`<div data-v="${x}" class="${st[k]==x?'on':''}">${x}</div>`).join('')}</div>`;
+const steps=[
+ {t:'',b:()=>'<h1>Welcome</h1><p class="sub">Let’s get your Mac set up.</p><div class="hero">&#128054;</div>',n:'Continue',nb:true},
+ {t:'Select Your Country or Region',b:()=>list(countries,'country'),k:'country'},
+ {t:'Select Your Keyboard',b:()=>list(kbs,'kb'),k:'kb'},
+ {t:'Create Your Account',b:()=>`<label>Name</label><input id="f1" value="${st.name}"><label>Account name</label><input id="f2" value="${st.user}"><label>Password</label><input id="f3" type="password" value="${st.pw}"><label>Verify</label><input id="f4" type="password" value="${st.pw2}"><div class="err" id="er"></div>`},
+ {t:'Setting Up Your Mac',b:()=>'<p class="sub" style="margin-top:50px">Creating your account and preparing the system…</p><div class="pb"><i id="pi"></i></div>',auto:true},
+ {t:'Thank You',b:()=>`<div class="hero" style="margin-top:20px">&#127881;</div><p class="sub">Your Mac is ready, ${st.name||'friend'}.<br>Restart to start using it.</p>`,n:'Restart',last:true}
+];
+function show(){const s=steps[step];
+ obs.innerHTML=`<div class="pn"><div class="hd">${s.t}</div><div class="bd">${s.b()}</div><div class="ft"><button class="ab gr" id="bk" style="visibility:${step==0||s.auto||s.last?'hidden':'visible'}">Go Back</button><button class="ab" id="nx" style="visibility:${s.auto?'hidden':'visible'}">${s.n||'Continue'}</button></div></div>`;
+ $('bk').onclick=()=>{step--;show()};$('nx').onclick=next;
+ obs.querySelectorAll('.ls div').forEach(d=>d.onclick=()=>{st[s.k]=d.dataset.v;obs.querySelectorAll('.ls div').forEach(x=>x.classList.toggle('on',x==d))});
+ const on=obs.querySelector('.ls .on');on&&on.scrollIntoView({block:'center'});
+ if(s.auto){setTimeout(()=>$('pi').style.width='100%',50);setTimeout(()=>{step++;show()},3200)}}
+function next(){const s=steps[step];
+ if(step==3){st.name=$('f1').value.trim();st.user=$('f2').value.trim();st.pw=$('f3').value;st.pw2=$('f4').value;const e=$('er');
+  if(!st.name||!st.user)return e.textContent='Please enter a name and an account name.';
+  if(!st.pw)return e.textContent='Please enter a password.';
+  if(st.pw!=st.pw2)return e.textContent='The passwords do not match.'}
+ if(s.last)return restart();step++;show()}
+function restart(){ob.classList.add('black');setTimeout(boot,1500)}
+function boot(){const b=$('obb');b.style.display='flex';ob.classList.remove('black');obs.style.display='none';
+ setTimeout(()=>b.querySelector('.bar i').style.width='100%',50);setTimeout(video,7000)}
+function video(){$('obb').style.display='none';const v=$('obv'),m=$('obvid');v.style.display='block';
+ m.onended=m.onerror=done;$('obskip').onclick=done;document.addEventListener('keydown',e=>{if(e.key=='Escape')done()});
+ const p=m.play();p&&p.catch&&p.catch(done)}
+let fin=false;function done(){if(fin)return;fin=true;try{localStorage.setItem('flipSetup','1');localStorage.setItem('flipUser',st.user)}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}document.body.classList.remove('booting');ob.classList.add('fade');setTimeout(()=>ob.remove(),700)}
+show();
+})();
+</script>
+<script>
+function resetSetup(){
+    if(!confirm('Сбросить систему? Настройка (Setup Assistant), загрузка и вступительное видео запустятся заново.'))return;
+    try{localStorage.removeItem('flipSetup');localStorage.removeItem('flipUser')}catch(e){}
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    location.reload();
+}
 </script>
 </body>
 </html>
